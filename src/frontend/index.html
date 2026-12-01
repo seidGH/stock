@@ -2,321 +2,91 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seya Advanced Mobile Solution and Parts Sales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seya Stock Dashboard</title>
   <style>
-    :root {
-      --bg-dark: #0f172a;
-      --card-bg: #1e293b;
-      --border-color: #334155;
-      --accent-blue: #38bdf8;
-      --accent-emerald: #10b981;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --input-bg: #0f172a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
       padding: 2rem;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
       text-align: center;
     }
-
-    header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      letter-spacing: -0.02em;
-    }
-
-    .accordion-section {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      margin-bottom: 1.5rem;
-      overflow: hidden;
-    }
-
-    .accordion-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 1.5rem;
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.2s ease;
-    }
-
-    .accordion-header:hover {
-      background-color: rgba(56, 189, 248, 0.05);
-    }
-
-    .accordion-header h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .arrow {
-      font-size: 1.2rem;
-      color: var(--accent-blue);
-      transition: transform 0.3s ease;
-    }
-
-    .accordion-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-out, padding 0.3s ease;
-      padding: 0 1.5rem;
-    }
-
-    .accordion-section.active .accordion-content {
-      max-height: 800px;
-      padding: 1.5rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .accordion-section.active .arrow {
-      transform: rotate(180deg);
-    }
-
-    /* Repair List Formatting */
-    .repair-list {
-      list-style-type: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .repair-item {
-      padding: 0.85rem 1rem;
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    /* Spare Parts Grid Formatting */
-    .parts-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .part-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      background-color: var(--bg-dark);
-      padding: 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-    }
-
-    @media (min-width: 640px) {
-      .part-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .part-label {
-      font-weight: 600;
-      color: var(--text-main);
-      min-width: 180px;
-    }
-
-    .search-group {
-      display: flex;
-      gap: 0.5rem;
-      flex: 1;
-      max-width: 500px;
-    }
-
-    .model-input {
-      width: 100%;
-      padding: 0.6rem 0.8rem;
-      background-color: var(--input-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-
-    .model-input:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-    }
-
-    .btn-search {
-      background-color: var(--accent-blue);
-      color: #000;
-      font-weight: 600;
+    button {
+      background-color: #007bff;
+      color: white;
       border: none;
-      padding: 0.6rem 1rem;
-      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: 4px;
       cursor: pointer;
-      white-space: nowrap;
+      margin-top: 15px;
     }
-
-    .btn-search:hover {
-      opacity: 0.9;
+    button:hover {
+      background-color: #0056b3;
     }
-
-    .price-display {
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-      color: var(--accent-emerald);
-      font-family: monospace;
-      min-height: 1.2rem;
+    .status {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .error {
+      color: #dc3545;
+    }
+    .success {
+      color: #28a745;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <header>
-      <h1>Seya Advanced Mobile Solution and Parts Sales</h1>
-    </header>
-
-    <!-- SECTION 1: REPAIR SECTION -->
-    <div class="accordion-section" id="repair-section">
-      <div class="accordion-header" onclick="toggleSection('repair-section')">
-        <h2>Repair Section</h2>
-        <span class="arrow">&#9660;</span>
-      </div>
-      <div class="accordion-content">
-        <ul class="repair-list">
-          <li class="repair-item">Main Board Repair</li>
-          <li class="repair-item">Touch Glass Repair</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- SECTION 2: SPARE PART INVENTORY & PRICE SECTION -->
-    <div class="accordion-section" id="parts-section">
-      <div class="accordion-header" onclick="toggleSection('parts-section')">
-        <h2>Spare Part Inventory and Price Section</h2>
-        <span class="arrow">&#9660;</span>
-      </div>
-      <div class="accordion-content">
-        <div class="parts-grid">
-
-          <!-- 1. LCD Screen -->
-          <div class="part-row">
-            <span class="part-label">1. LCD Screen</span>
-            <div style="flex: 1; display: flex; flex-direction: column;">
-              <div class="search-group">
-                <input type="text" id="lcd-model" class="model-input" placeholder="Enter smart phone model (e.g., iPhone 12 Pro Max)" />
-                <button class="btn-search" onclick="checkPrice('lcd')">Check Price</button>
-              </div>
-              <div class="price-display" id="lcd-price-output"></div>
-            </div>
-          </div>
-
-          <!-- 2. Battery -->
-          <div class="part-row">
-            <span class="part-label">2. Battery</span>
-            <div style="flex: 1; display: flex; flex-direction: column;">
-              <div class="search-group">
-                <input type="text" id="battery-model" class="model-input" placeholder="Enter smart phone model" />
-                <button class="btn-search" onclick="checkPrice('battery')">Check Price</button>
-              </div>
-              <div class="price-display" id="battery-price-output"></div>
-            </div>
-          </div>
-
-          <!-- 3. Housing -->
-          <div class="part-row">
-            <span class="part-label">3. Housing</span>
-            <div style="flex: 1; display: flex; flex-direction: column;">
-              <div class="search-group">
-                <input type="text" id="housing-model" class="model-input" placeholder="Enter smart phone model" />
-                <button class="btn-search" onclick="checkPrice('housing')">Check Price</button>
-              </div>
-              <div class="price-display" id="housing-price-output"></div>
-            </div>
-          </div>
-
-          <!-- 4. Back Cover -->
-          <div class="part-row">
-            <span class="part-label">4. Back Cover</span>
-            <div style="flex: 1; display: flex; flex-direction: column;">
-              <div class="search-group">
-                <input type="text" id="backcover-model" class="model-input" placeholder="Enter smart phone model" />
-                <button class="btn-search" onclick="checkPrice('backcover')">Check Price</button>
-              </div>
-              <div class="price-display" id="backcover-price-output"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
+  <div class="card">
+    <h2>Seya Mobile Spare Part</h2>
+    <p>Backend Status Check</p>
+    
+    <button id="fetchBtn" onclick="fetchStockData()">Fetch API Status</button>
+    
+    <p id="output" class="status"></p>
   </div>
 
   <script>
-    // Toggle Accordions (Dropdown / Collapse Arrow Animation)
-    function toggleSection(sectionId) {
-      const section = document.getElementById(sectionId);
-      section.classList.toggle('active');
-    }
-
-    // Backend Routing Handler (Prepared for /api fetch)
-    async function checkPrice(partCategory) {
-      const inputEl = document.getElementById(`${partCategory}-model`);
-      const outputEl = document.getElementById(`${partCategory}-price-output`);
-      const modelName = inputEl.value.trim();
-
-      if (!modelName) {
-        outputEl.textContent = "Please enter a model name.";
-        outputEl.style.color = "var(--text-muted)";
-        return;
-      }
-
-      outputEl.textContent = `Fetching price for ${modelName}...`;
-      outputEl.style.color = "var(--accent-blue)";
+    async function fetchStockData() {
+      const outputDiv = document.getElementById('output');
+      outputDiv.className = 'status';
+      outputDiv.innerText = 'Connecting to server...';
 
       try {
-        // Next Step: Pointing to Express /api route
-        const response = await fetch(`/api/parts/price?category=${partCategory}&model=${encodeURIComponent(modelName)}`);
+        const response = await fetch('http://localhost:5000/api/stock');
         
         if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
+          throw new Error(`Server returned status: ${response.status}`);
         }
-        
+
         const data = await response.json();
-        outputEl.textContent = `Selling Price: ${data.price} ETB`;
-        outputEl.style.color = "var(--accent-emerald)";
-      } catch (err) {
-        // Temporary mock fallback visual display until Express routing is connected
-        outputEl.textContent = `[API Offline] Target route: /api/parts/price?category=${partCategory}&model=${modelName}`;
-        outputEl.style.color = "var(--text-muted)";
+        
+        // Output to console
+        console.log(data.message);
+        
+        // Output to UI
+        outputDiv.className = 'status success';
+        outputDiv.innerText = data.message;
+      } catch (error) {
+        console.error('Error connecting to backend:', error);
+        outputDiv.className = 'status error';
+        outputDiv.innerText = 'Failed to connect to backend server.';
       }
     }
   </script>
+
 </body>
 </html>
