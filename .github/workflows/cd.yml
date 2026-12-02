@@ -28,7 +28,7 @@ jobs:
       - name: Deploy frontend to EC2 through SSM
         run: |
           aws ssm send-command \
-            --instance-ids i-06574902668b8c318 i-01706a23eefd0aadf \
+            --instance-ids i-089d98d1444da97b6 \
             --document-name "AWS-RunShellScript" \
             --comment "Deploy Stock frontend" \
             --parameters 'commands=[
