@@ -49,22 +49,14 @@ jobs:
           role-to-assume: arn:aws:iam::173639292042:role/github-actions-stock-deploy
           aws-region: eu-north-1
 
-      - name: Verify AWS identity
-        run: aws sts get-caller-identity
+      - name: Update kubeconfig for EKS
+        run: aws eks update-kubeconfig --region eu-north-1 --name stock-cluster
 
-      - name: Deploy frontend to EC2 through SSM
+      - name: Deploy frontend to EKS
         run: |
-          aws ssm send-command \
-            --instance-ids i-089d98d1444da97b6 \
-            --document-name "AWS-RunShellScript" \
-            --comment "Deploy Stock frontend" \
-            --parameters 'commands=[
-              "set -e",
-              "docker pull seiddk/stock-frontend:latest",
-              "docker rm -f stock-frontend || true",
-              "docker run -d --restart unless-stopped --name stock-frontend -p 80:80 seiddk/stock-frontend:latest",
-              "docker ps --filter name=stock-frontend",
-              "curl -f --retry 5 --retry-delay 2 http://localhost/"
-            ]' \
-            --query 'Command.CommandId' \
-            --output text
+          set -euo pipefail
+          kubectl set image deployment/stock-frontend \
+            stock-frontend=seiddk/stock-frontend:${{ github.sha }} \
+            --record=false
+          kubectl rollout status deployment/stock-frontend --timeout=180s
+
