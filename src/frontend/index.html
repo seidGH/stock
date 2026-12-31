@@ -1,92 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Seya Bedru Stock Dashboard</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f8;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
-    .card {
-      background: white;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-    }
-    button {
-      background-color: #007bff;
-      color: white;
-      border: none;
-      padding: 10px 16px;
-      font-size: 14px;
-      border-radius: 4px;
-      cursor: pointer;
-      margin-top: 15px;
-    }
-    button:hover {
-      background-color: #0056b3;
-    }
-    .status {
-      margin-top: 15px;
-      font-weight: bold;
-    }
-    .error {
-      color: #dc3545;
-    }
-    .success {
-      color: #28a745;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <h2>Seya Mobile Spare Part</h2>
-    <p>Backend Status Check</p>
-    
-    <button id="fetchBtn" onclick="fetchStockData()">Fetch API Status</button>
-    
-    <p id="output" class="status"></p>
-  </div>
-
-  <script>
-    async function fetchStockData() {
-      const outputDiv = document.getElementById('output');
-      outputDiv.className = 'status';
-      outputDiv.innerText = 'Connecting to server...';
-
-      try {
-        const response = await fetch('http://localhost:5000/api/stock');
-        
-        if (!response.ok) {
-          throw new Error(`Server returned status: ${response.status}`);
-        }
-
-        const data = await response.json();
-        
-        // Output to console
-        console.log(data.message);
-        
-        // Output to UI
-        outputDiv.className = 'status success';
-        outputDiv.innerText = data.message;
-      } catch (error) {
-        console.error('Error connecting to backend:', error);
-        outputDiv.className = 'status error';
-        outputDiv.innerText = 'Failed to connect to backend server.';
-      }
-    }
-  </script>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend page</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
