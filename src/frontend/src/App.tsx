@@ -1,4 +1,4 @@
-import { useState , useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
 
 type ServiceStatus = 'Running' | 'Pending' | 'Degraded';
@@ -78,7 +78,7 @@ const PIPELINE_EVENTS = [
 ];
 
 export default function App() {
-const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('overview');
   const [deployments, setDeployments] = useState<DeploymentItem[]>(INITIAL_DEPLOYMENTS);
   const [selectedService, setSelectedService] = useState<DeploymentItem>(INITIAL_DEPLOYMENTS[1]);
   const [pipelineEvents, setPipelineEvents] = useState(PIPELINE_EVENTS);
@@ -138,8 +138,9 @@ const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('o
     return () => {
       cancelled = true;
     };
-  }, []); 
+  }, []);
 
+  const latestEvent = pipelineEvents[0] ?? PIPELINE_EVENTS[0];
 
   return (
     <div className="cc-shell">
@@ -190,10 +191,11 @@ const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('o
             <p className="cc-subtitle">
               Live control plane for AWS EKS managed node groups, Dockerized services, and GitHub Actions OIDC deployments.
             </p>
+            {syncError && <p className="cc-muted">Fallback snapshot active: {syncError}</p>}
           </div>
           <div className="cc-status-pill">
             <span className="cc-dot" />
-            Cluster Healthy • 2/2 Nodes Ready
+            {isSyncing ? 'Syncing EKS state...' : 'Cluster Healthy • 2/2 Nodes Ready'}
           </div>
         </header>
 
@@ -204,8 +206,8 @@ const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('o
             <span className="cc-card-meta">Latency: 18ms • DB Connected</span>
           </div>
           <div className="cc-card">
-            <span className="cc-card-label">Running Pods</span>
-            <strong className="cc-card-value">5 / 5</strong>
+            <span className="cc-card-label">Tracked Workloads</span>
+            <strong className="cc-card-value">{deployments.length}</strong>
             <span className="cc-card-meta">Namespace: production</span>
           </div>
           <div className="cc-card">
@@ -215,8 +217,8 @@ const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('o
           </div>
           <div className="cc-card">
             <span className="cc-card-label">Last Deployment</span>
-            <strong className="cc-card-value">a8f31c9</strong>
-            <span className="cc-card-meta">GitHub Actions OIDC • 2h ago</span>
+            <strong className="cc-card-value">{latestEvent.commit}</strong>
+            <span className="cc-card-meta">{latestEvent.actor} • {latestEvent.time}</span>
           </div>
         </section>
 
@@ -239,7 +241,7 @@ const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('o
                   </tr>
                 </thead>
                 <tbody>
-                  {INITIAL_DEPLOYMENTS.map((dep) => (
+                  {deployments.map((dep) => (
                     <tr
                       key={dep.name}
                       className={selectedService.name === dep.name ? 'selected' : ''}
@@ -292,7 +294,7 @@ const [activeTab, setActiveTab] = useState<'overview' | 'workloads' | 'cicd'>('o
                   </tr>
                 </thead>
                 <tbody>
-                  {PIPELINE_EVENTS.map((ev) => (
+                  {pipelineEvents.map((ev) => (
                     <tr key={ev.id}>
                       <td className="cc-mono">{ev.id}</td>
                       <td className="cc-mono">{ev.commit}</td>
