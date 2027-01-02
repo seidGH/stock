@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: control-center
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: control-backend-sa
+  namespace: control-center
+  labels:
+    app.kubernetes.io/part-of: stock-control-center
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: control-center-reader
+  namespace: control-center
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: control-center-reader-binding
+  namespace: control-center
+subjects:
+  - kind: ServiceAccount
+    name: control-backend-sa
+    namespace: control-center
+roleRef:
+  kind: Role
+  name: control-center-reader
+  apiGroup: rbac.authorization.k8s.io
