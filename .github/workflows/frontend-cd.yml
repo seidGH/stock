@@ -6,6 +6,10 @@ on:
     types:
       - completed
 
+concurrency:
+  group: stock-front-cd-eks
+  cancel-in-progress: false
+
 permissions:
   id-token: write
   contents: read
@@ -14,12 +18,15 @@ jobs:
   deploy:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.workflow_run.head_branch || 'main' }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -40,7 +47,7 @@ jobs:
           push: true
           tags: |
             seiddk/stock-frontend:latest
-            seiddk/stock-frontend:${{ github.sha }}
+            seiddk/stock-frontend:${{ env.IMAGE_TAG }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v5
@@ -49,13 +56,24 @@ jobs:
           aws-region: eu-north-1
 
       - name: Update kubeconfig for EKS
-        run: aws eks update-kubeconfig --region eu-north-1 --name stock-cluster
+        run: |
+          set -euo pipefail
+          aws eks update-kubeconfig --region eu-north-1 --name stock-cluster
 
       - name: Deploy frontend to EKS
         run: |
           set -euo pipefail
-          kubectl set image deployment/stock-frontend \
-            stock-frontend=seiddk/stock-frontend:${{ github.sha }} \
-            --record=false
-          kubectl rollout status deployment/stock-frontend --timeout=180s
+          kubectl apply \
+            -f infra/aws/k8s/frontend-deployment.yml \
+            -n default \
+            --server-side \
+            --force-conflicts
 
+          kubectl set image deployment/stock-frontend \
+            stock-frontend="seiddk/stock-frontend:${IMAGE_TAG}" \
+            -n default \
+            --record=false
+
+          kubectl rollout status deployment/stock-frontend \
+            -n default \
+            --timeout=180s
