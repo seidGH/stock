@@ -149,7 +149,7 @@ export default function App() {
           <div className="cc-logo">CC</div>
           <div>
             <div className="cc-brand-title">Control-Center</div>
-            <div className="cc-brand-sub">EKS Platform Console</div>
+            <div className="cc-brand-sub">EKS Platform Consolee</div>
           </div>
         </div>
 
