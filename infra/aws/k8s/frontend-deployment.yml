@@ -1,42 +1,43 @@
-apiVersion: apps/v1 # Specifies the Kubernetes API version and group for this resource (apps/v1 handles Deployments)
-kind: Deployment # Defines the type of Kubernetes object being created (a Deployment manages replica sets and pods)
-metadata: # Metadata and identification data used to uniquely identify the object
-  name: stock-frontend # The unique name of this Deployment resource
-  namespace: default # The virtual cluster namespace where this resource is deployed
-  labels: # Key-value pairs used to organize or select this resource
-    app: stock-frontend # Label identifying this deployment as the stock-frontend application
-spec: # Defines the desired state and behavior for the deployment
-  replicas: 2 # Specifies that 2 identical pod replicas should run concurrently for high availability
-  selector: # Directs the deployment on how to find which pods to manage
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-frontend
+  namespace: default
+  labels:
+    app: stock-frontend
+spec:
+  replicas: 2
+  selector:
     matchLabels:
-      app: stock-frontend # Instructs the deployment to manage pods carrying this label
-  template: # The blueprint used by the deployment to create new pods
-    metadata: # Metadata applied specifically to each pod created by this template
+      app: stock-frontend
+  template:
+    metadata:
       labels:
-        app: stock-frontend # Label assigned to the pods so selectors and services can target them
-    spec: # Specification for the pod's internal components
-      containers: # List of Docker containers running inside the pod
-        - name: stock-frontend # The unique name given to this specific container
-          image: seiddk/stock-frontend:latest # The Docker image and tag to pull and run
-          ports: # Network ports exposed by the container
-            - containerPort: 80 # The internal port number that the containerized web server listens on
-          resources: # Defines CPU and memory resource allocations for performance and scheduling
-            requests: # Minimum guaranteed resources reserved for the container upon startup
-              cpu: "100m" # Requests 0.1 CPU cores (100 millicores)
-              memory: "128Mi" # Requests 128 Megabytes of RAM
-            limits: # Maximum resource ceilings enforced by Kubernetes
-              cpu: "250m" # Caps container CPU usage at 0.25 cores
-              memory: "256Mi" # Caps container memory usage at 256 Megabytes---
+        app: stock-frontend
+    spec:
+      containers:
+        - name: stock-frontend
+          image: seiddk/stock-frontend:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+---
 apiVersion: v1
 kind: Service
 metadata:
   name: stock-frontend-service
   namespace: default
 spec:
-  type: LoadBalancer # Or ClusterIP if using NGINX Ingress Controller
+  type: LoadBalancer
   selector:
     app: stock-frontend
   ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 80
+    - protocol: TCP
+      port: 80
+      targetPort: 80
